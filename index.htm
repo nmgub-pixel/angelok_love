@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #0d1b2a, #000814);
+    font-family: Arial;
+    text-align: center;
+    color: white;
+}
+
+#heart {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 40vh;
+    font-size: 24px;
+}
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: none;
+    background: pink;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="message">Поймай сердечко 💘</div>
+<div id="heart">❤️</div>
+
+<script>
+let heart = document.getElementById("heart");
+let message = document.getElementById("message");
+
+function moveHeart() {
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+}
+
+moveHeart();
+setInterval(moveHeart, 800);
+
+heart.onclick = function() {
+    document.body.innerHTML = `
+        <div style="margin-top:40vh;">
+            <h2>🎁 Сюрприз!</h2>
+            <button onclick="showGift()">Открыть подарок</button>
+        </div>
+    `;
+}
+
+function showGift() {
+document.body.innerHTML = `
+    <div style="margin-top:40vh; text-align:center; padding:20px;">
+        <h2>🎁 Я подготовил для тебя подарочек...</h2>
+        <p style="font-size:18px;">
+            Я очень надеюсь, что тебе он понравится ♥️
+        </p>
+
+        <p style="
+            margin-top:30px;
+            font-size:16px;
+            opacity:0.8;
+            font-style:italic;
+        ">
+            от твоего любимого иНжеНерА котея 💋😽
+        </p>
+    </div>
+`;
+}
+</script>
+
+</body>
+</html>
